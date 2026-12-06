@@ -30,10 +30,7 @@ let quality = defaultQuality();
 const canPlayOffline = () => saved && navigator.serviceWorker && navigator.serviceWorker.controller;
 const sourceFor = (q) => (canPlayOffline() && savedQ === q ? OFFLINE_KEY : SOURCES[q]);
 
-function idleText() {
-  const n = sizes[quality];
-  return `Watch later with no signal. ${n ? "About " + fmt(n) + " at " + quality + "p, stored" : "Stored"} on this device.`;
-}
+function idleText() { return ""; }
 
 function setSource(src) {
   if (film.getAttribute("src") === src) return;
@@ -151,7 +148,8 @@ removeBtn.addEventListener("click", async () => {
   localStorage.removeItem("savedQuality");
   fill.style.width = "0";
   render();
-  statusEl.textContent = "Offline copy removed. " + idleText();
+  statusEl.textContent = "Offline copy removed.";
+  setTimeout(() => { if (!saved) statusEl.textContent = ""; }, 4000);
 });
 
 init();
