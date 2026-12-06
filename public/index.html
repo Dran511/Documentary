@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Break the Silence — A Documentary on Bullying</title>
+  <meta name="description" content="Break the Silence — a student documentary on bullying and the silence that surrounds it.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Break the Silence">
+  <meta property="og:description" content="A documentary on bullying and the silence that surrounds it.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:type" content="video.movie">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">A documentary on bullying</p>
+      <h1>Break the Silence</h1>
+      <p class="lede">and the silence that surrounds it</p>
+    </header>
+
+    <div class="player">
+      <video id="film" controls playsinline preload="metadata" poster="/poster.jpg"></video>
+    </div>
+
+    <div class="meta">
+      <span>35 min</span><span class="dot"></span><span>English subtitles</span><span class="dot"></span>
+      <span class="quality" role="group" aria-label="Video quality"><button type="button" data-q="1080" aria-pressed="false">1080p</button><button type="button" data-q="720" aria-pressed="false">720p</button></span>
+    </div>
+
+    <section class="offline">
+      <button id="save" type="button">Save for offline</button>
+      <p id="status" class="status">Watch later with no signal. Stored on this device.</p>
+      <div id="bar" class="bar" hidden><i></i></div>
+      <button id="remove" type="button" class="link" hidden>Remove offline copy</button>
+    </section>
+  </main>
+
+  <footer>A student documentary &middot; 2026</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
