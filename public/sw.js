@@ -1,5 +1,5 @@
-const SHELL_CACHE = "shell-v2";
-const FILM_CACHE = "film-v4";
+const SHELL_CACHE = "shell-v3";
+const FILM_CACHE = "film-v5";
 const OFFLINE_KEY = "/offline/film.mp4";
 const SHELL = ["/", "/index.html", "/style.css", "/app.js", "/poster.jpg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 

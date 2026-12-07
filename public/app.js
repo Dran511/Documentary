@@ -1,7 +1,7 @@
 // Where the film is streamed from (Cloudflare R2, public bucket).
-const SOURCES = { "1080": "https://pub-480f357db4af49cb9f458bd46eb9219b.r2.dev/film/break-the-silence-v4-1080p.mp4", "720": "https://pub-480f357db4af49cb9f458bd46eb9219b.r2.dev/film/break-the-silence-v4-720p.mp4" };
+const SOURCES = { "1080": "https://pub-480f357db4af49cb9f458bd46eb9219b.r2.dev/film/break-the-silence-v5-1080p.mp4", "720": "https://pub-480f357db4af49cb9f458bd46eb9219b.r2.dev/film/break-the-silence-v5-720p.mp4" };
 const OFFLINE_KEY = "/offline/film.mp4"; // same-origin path the service worker serves from the saved copy
-const CACHE = "film-v4"; // bump when the film changes so old offline copies are dropped
+const CACHE = "film-v5"; // bump when the film changes so old offline copies are dropped
 
 const film = document.getElementById("film");
 const saveBtn = document.getElementById("save");
