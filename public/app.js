@@ -1,7 +1,7 @@
-// Where the film is streamed from (Vercel Blob). Set at deploy time.
-const SOURCES = { "1080": "https://t1upbldfnfgnzdyp.public.blob.vercel-storage.com/film/break-the-silence-1080p.mp4", "720": "https://t1upbldfnfgnzdyp.public.blob.vercel-storage.com/film/break-the-silence-720p.mp4" };
+// Where the film is streamed from (Cloudflare R2, public bucket).
+const SOURCES = { "1080": "https://pub-480f357db4af49cb9f458bd46eb9219b.r2.dev/film/break-the-silence-v4-1080p.mp4", "720": "https://pub-480f357db4af49cb9f458bd46eb9219b.r2.dev/film/break-the-silence-v4-720p.mp4" };
 const OFFLINE_KEY = "/offline/film.mp4"; // same-origin path the service worker serves from the saved copy
-const CACHE = "film-v1";
+const CACHE = "film-v4"; // bump when the film changes so old offline copies are dropped
 
 const film = document.getElementById("film");
 const saveBtn = document.getElementById("save");
@@ -72,8 +72,11 @@ qButtons.forEach((b) => b.addEventListener("click", () => {
 async function init() {
   if (supported) {
     try { await navigator.serviceWorker.register("/sw.js"); } catch (e) {}
+    // Drop offline copies of older versions of the film
+    for (const k of await caches.keys()) if (k.startsWith("film-") && k !== CACHE) await caches.delete(k);
     const c = await caches.open(CACHE);
     saved = !!(await c.match(OFFLINE_KEY));
+    if (!saved) { savedQ = ""; localStorage.removeItem("savedQuality"); }
     if (saved && !savedQ) savedQ = quality;
   }
   render();
