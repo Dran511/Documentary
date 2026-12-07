@@ -44,6 +44,21 @@ button{font:inherit;cursor:pointer}
 .bar i{display:block;height:100%;width:0;background:var(--fg);transition:width .3s}
 .link{background:none;border:0;color:var(--soft);font-size:12px;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
 
+.download{max-width:420px;margin:22px auto 0;padding:0 20px;text-align:center}
+.download summary{display:inline-block;list-style:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--fg);
+  padding:10px 24px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+.download summary::-webkit-details-marker{display:none}
+.download summary:hover{background:#18181a}
+.download details[open] summary{background:#18181a}
+.hint{margin-top:14px;font-size:13px;color:var(--soft)}
+.hint.small{font-size:12px;margin-top:12px;opacity:.85}
+.dl-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dl{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-radius:10px;text-decoration:none;color:var(--fg);
+  box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+.dl:hover{background:#18181a}
+.dl b{font-weight:600;font-size:15px}
+.dl span{font-size:12px;color:var(--soft)}
+
 footer{text-align:center;font-size:12px;color:#55555a;padding:28px 0 36px;letter-spacing:.04em}
 
 @media (max-width:600px){
